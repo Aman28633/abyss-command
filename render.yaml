@@ -4,7 +4,7 @@ services:
     runtime: node
     rootDir: server
     plan: free
-    buildCommand: npm ci && npx prisma generate && npx tsc -p tsconfig.json
+    buildCommand: npm ci --include=dev && npx prisma generate && npx tsc -p tsconfig.json
     startCommand: npx prisma migrate deploy && node dist/index.js
     healthCheckPath: /api/health
     autoDeploy: true
