@@ -2,6 +2,16 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-cyan.svg)](LICENSE)
 
+## Live Production Demo
+- **Frontend (Vercel):** https://abyss-command-henna.vercel.app
+- **Backend API (Render):** https://abyss-command-api.onrender.com/api
+- **Swagger / OpenAPI Docs:** https://abyss-command-api.onrender.com/api/docs
+- **Health Check:** https://abyss-command-api.onrender.com/api/health
+- **Database:** Neon PostgreSQL (`production` branch)
+
+> **Demo Login:** `admin@eyerov.io` / `AbyssPassword!2026` *(also `operator@eyerov.io` and `engineer@eyerov.io`)*
+> *(Note: The free Render backend may take ~30s to wake up on the first request after inactivity.)*
+
 **ABYSS Command** is a full-stack underwater robotics equipment tracking, readiness monitoring, and operational intelligence platform built for **EyeROV** R&D operations. It provides transactional PostgreSQL persistence, authenticated REST APIs, real-time Socket.IO synchronization across every connected operator tab, and a deep-ocean navy control-room UI.
 
 ---
