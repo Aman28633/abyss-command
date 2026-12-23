@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-abyss-bg: var(--bg-app);
+  --color-abyss-surface: var(--bg-surface);
+  --color-abyss-muted: var(--bg-surface-muted);
+  --color-abyss-sidebar: var(--bg-sidebar);
+  --color-abyss-border: var(--border-subtle);
+  --color-abyss-border-strong: var(--border-strong);
+  --color-abyss-accent: var(--accent);
+  --color-abyss-accent-hover: var(--accent-hover);
+  --color-abyss-text: var(--text-primary);
+  --color-abyss-text-secondary: var(--text-secondary);
+  --color-abyss-text-muted: var(--text-muted);
+}
+
+:root {
+  color-scheme: light;
+  --bg-app: #F3F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #EAF1F6;
+  --bg-sidebar: #FFFFFF;
+  --border-subtle: #DCE5EE;
+  --border-strong: #C4D2DF;
+  --accent: #089CA8;
+  --accent-hover: #067F89;
+  --accent-soft: rgba(8, 156, 168, 0.11);
+  --accent-border: rgba(8, 156, 168, 0.32);
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-app: #08121D;
+  --bg-surface: #142333;
+  --bg-surface-muted: #0D1A28;
+  --bg-sidebar: #0B1724;
+  --border-subtle: #1D3147;
+  --border-strong: #2A435F;
+  --accent: #18C9D5;
+  --accent-hover: #36D8E3;
+  --accent-soft: rgba(24, 201, 213, 0.13);
+  --accent-border: rgba(24, 201, 213, 0.35);
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #8FA3B8;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-app);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+}
+
+/* Light-mode compatibility layer for existing dark utility tokens so every view is crisp in both themes */
+html:not(.dark) .bg-\[\#060d18\],
+html:not(.dark) .bg-\[\#060d18\]\/95 {
+  background-color: var(--bg-app) !important;
+}
+html:not(.dark) .bg-\[\#07101d\],
+html:not(.dark) .bg-\[\#081220\],
+html:not(.dark) .bg-\[\#081220\]\/70 {
+  background-color: var(--bg-surface-muted) !important;
+}
+html:not(.dark) .bg-\[\#0a1424\],
+html:not(.dark) .bg-\[\#0a1626\],
+html:not(.dark) .bg-\[\#0e1c30\],
+html:not(.dark) .bg-\[\#0e1c30\]\/75 {
+  background-color: var(--bg-surface) !important;
+}
+html:not(.dark) .border-\[\#14253d\],
+html:not(.dark) .border-\[\#162a45\],
+html:not(.dark) .border-\[\#1a2f4d\],
+html:not(.dark) .border-\[\#1f395c\],
+html:not(.dark) .border-\[\#2c4e7a\],
+html:not(.dark) .divide-\[\#14253d\] > :not(:first-child),
+html:not(.dark) .divide-\[\#12233b\] > :not(:first-child) {
+  border-color: var(--border-subtle) !important;
+}
+html:not(.dark) .text-white {
+  color: var(--text-primary) !important;
+}
+html:not(.dark) .text-slate-100,
+html:not(.dark) .text-slate-200 {
+  color: var(--text-primary) !important;
+}
+html:not(.dark) .text-slate-300,
+html:not(.dark) .text-slate-300\/85,
+html:not(.dark) .text-slate-400 {
+  color: #1E293B !important;
+}
+html:not(.dark) .text-slate-500 {
+  color: #475569 !important;
+}
+html:not(.dark) .text-cyan-200,
+html:not(.dark) .text-cyan-300,
+html:not(.dark) .text-cyan-300\/95,
+html:not(.dark) .text-cyan-400,
+html:not(.dark) .text-cyan-400\/90 {
+  color: #067F89 !important;
+}
+html:not(.dark) .bg-emerald-500\/10,
+html:not(.dark) .bg-amber-500\/10 {
+  color: #0F172A !important;
+}
+html:not(.dark) .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.2) !important;
+}
+html:not(.dark) .bg-cyan-500 {
+  background-color: var(--accent) !important;
+  color: #FFFFFF !important;
+}
+html:not(.dark) .bg-cyan-500\/10,
+html:not(.dark) .bg-cyan-500\/12,
+html:not(.dark) .bg-cyan-500\/15,
+html:not(.dark) .bg-cyan-500\/8 {
+  background-color: var(--accent-soft) !important;
+}
+html:not(.dark) .text-emerald-300,
+html:not(.dark) .text-emerald-200 {
+  color: #047857 !important;
+}
+html:not(.dark) .text-amber-300,
+html:not(.dark) .text-amber-200 {
+  color: #B45309 !important;
+}
+html:not(.dark) .text-rose-300,
+html:not(.dark) .text-rose-200 {
+  color: #BE123C !important;
+}
+html:not(.dark) .bg-\[\#112238\]\/80 {
+  background-color: #DCE5EE !important;
+}
+html:not(.dark) .bg-\[\#1a0d16\] {
+  background-color: #FFF1F2 !important;
+}
+html:not(.dark) .hover\:bg-\[\#0e1c30\]:hover,
+html:not(.dark) .hover\:bg-\[\#0e1c30\]\/70:hover,
+html:not(.dark) .hover\:bg-\[\#0e1c30\]\/75:hover,
+html:not(.dark) .hover\:bg-\[\#162a45\]:hover {
+  background-color: var(--bg-surface-muted) !important;
+}
+html:not(.dark) .bg-slate-950 {
+  color: #FFFFFF !important;
+}
+
+.dark .bg-\[\#060d18\] {
+  background-color: #08121D;
+}
+.dark .bg-\[\#0a1424\] {
+  background-color: #142333;
+}
+.dark .bg-\[\#07101d\] {
+  background-color: #0B1724;
+}
+.dark .bg-\[\#081220\] {
+  background-color: #0C1A28;
+}
+.dark .border-\[\#162a45\],
+.dark .border-\[\#14253d\] {
+  border-color: #1D3147;
+}
+.dark .bg-cyan-500 {
+  background-color: #18C9D5;
+  color: #06131C;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes subtle-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-subtle-pulse {
+  animation: subtle-pulse 2s ease-in-out infinite;
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fade-up {
+  from {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 180ms ease-out forwards;
+}
